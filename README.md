@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# Profolio
-=======
 # Mohammad Yasin — Portfolio
 
 A single-page portfolio for an iOS developer, built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS v4** and **Framer Motion**. Editorial, Portavia-inspired layout on a dark stage, with a WebGL tube cursor behind every section, scroll-driven motion and a filterable project grid.
@@ -125,4 +122,3 @@ To remove the effect, delete the `<TubesCursor />` block from `app/page.tsx`.
 - **SEO** — Open Graph and Twitter cards, JSON-LD `Person` schema, descriptive metadata.
 
 Responsive and verified at 375px, 768px, 1024px and 1440px.
->>>>>>> ad4c5e1 (Initial commit)
