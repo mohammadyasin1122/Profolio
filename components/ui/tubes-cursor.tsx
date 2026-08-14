@@ -86,11 +86,21 @@ export function TubesCursor({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const shuffle = useCallback(() => {
+  /** Anything the visitor clicks to *do* something, rather than empty canvas. */
+  const INTERACTIVE =
+    'a, button, input, textarea, select, label, summary, [role="tab"], [role="button"], [contenteditable="true"]';
+
+  const shuffle = useCallback((event: MouseEvent) => {
     const app = appRef.current;
     if (!app) return;
+
+    // Only reroll on empty space — never when a link, button or filter was hit.
+    const target = event.target;
+    if (target instanceof Element && target.closest(INTERACTIVE)) return;
+
     app.tubes.setColors(randomColors(3));
     app.tubes.setLightsColors(randomColors(4));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

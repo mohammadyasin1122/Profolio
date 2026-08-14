@@ -73,7 +73,6 @@ Other files worth knowing:
 | `app/page.tsx` | Section order on the page |
 | `components/` | One file per section — hero, about, services, experience, projects, skills, faq, contact |
 | `components/ui/` | Reusable pieces — motion wrappers, buttons, section headers, tubes cursor |
-| `app/tubes/page.tsx` | Standalone full-screen demo of the cursor effect at `/tubes` |
 | `public/yasin.jpeg` | Your portrait |
 | `public/Mohammad-Yasin-CV.pdf` | The CV served by the "Download CV" buttons |
 
@@ -102,12 +101,13 @@ The effect paints on opaque black, which is why the site is dark throughout — 
   colors={["#5aa9ff", "#8965e0", "#f5365c"]}
   lightColors={["#21d4fd", "#b721ff", "#f4d03f", "#11cdef"]}
   className="pointer-events-none fixed inset-0 -z-10"
+  randomizeOnClick
 />
 ```
 
 - The renderer (three.js, ~760 KB) is **code-split** — dynamically imported at runtime, so it never enters the initial bundle.
 - Skipped entirely on touch devices (`pointer: coarse`) and under `prefers-reduced-motion`.
-- `randomizeOnClick` rerolls the palette on click; used on the `/tubes` demo page.
+- `randomizeOnClick` rerolls the tube and light colors when the visitor clicks empty space. Clicks that land on a link, button or filter are ignored, so navigation still behaves normally.
 - The renderer sizes its drawing buffer from its **parent element**, so the canvas ships inside a wrapper div. Positioning a bare canvas directly on `<body>` makes it size to the full document height — a 57-megapixel buffer instead of 5.
 - A `bg-[#08080a]/45` layer sits between the canvas and the content to keep body copy readable without hiding the glow.
 

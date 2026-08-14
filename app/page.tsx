@@ -22,6 +22,7 @@ export default function HomePage() {
         colors={["#5aa9ff", "#8965e0", "#f5365c"]}
         lightColors={["#21d4fd", "#b721ff", "#f4d03f", "#11cdef"]}
         className="pointer-events-none fixed inset-0 -z-10"
+        randomizeOnClick
       />
       {/* Tames the glow behind body copy without hiding it. Painted after the
           canvas at the same stacking level, so it sits between it and content. */}
