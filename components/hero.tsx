@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { marqueeItems, profile } from "@/lib/data";
 import { AnimatedWords, EASE } from "./ui/motion-primitives";
 import { ActionLink, DownloadIcon } from "./ui/button";
+import { Magnetic } from "./ui/magnetic";
 
 export function Hero() {
   const ref = useRef<HTMLDivElement>(null);
@@ -15,139 +15,130 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  // Gentle parallax: the portrait drifts slower than the copy.
-  const portraitY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const copyY = useTransform(scrollYProgress, [0, 1], ["0%", "-8%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  // Cinematic exit: the copy lifts and dissolves as the 3D object takes over.
+  const copyY = useTransform(scrollYProgress, [0, 1], ["0%", "-22%"]);
+  const copyFade = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
+  const marqueeFade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
-    <div id="top" ref={ref} className="relative overflow-hidden pt-[4.5rem]">
-      {/* keeps the copy readable wherever the tubes pass behind it */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08080a] via-[#08080a]/70 to-transparent"
-      />
+    <div id="top" ref={ref} className="relative overflow-hidden">
+      <div className="relative flex min-h-[100svh] flex-col justify-center pb-28 pt-[4.5rem]">
+        {/* Keeps the headline readable where the glass object passes behind it. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[46rem] w-[46rem] max-w-[110vw] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{
+            background:
+              "radial-gradient(closest-side, rgba(8,8,10,0.93), rgba(8,8,10,0.62) 52%, transparent 80%)",
+          }}
+        />
 
-      <div className="u-container relative z-10 pb-16 pt-14 md:pb-24 md:pt-20 lg:pb-28">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          {/* ------------------------------------------------------ copy */}
-          <motion.div style={reduce ? undefined : { y: copyY }}>
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: EASE, delay: 0.15 }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-line bg-bg-elev px-4 py-2 text-xs text-muted"
-            >
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-              </span>
-              Available for new iOS work
-            </motion.div>
+        <motion.div
+          style={reduce ? undefined : { y: copyY, opacity: copyFade }}
+          className="u-container relative z-10 flex flex-col items-center text-center"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: EASE, delay: 0.15 }}
+            className="inline-flex items-center gap-2.5 rounded-full border border-line bg-bg-elev/60 px-4 py-2 text-xs text-muted backdrop-blur-md"
+          >
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+            </span>
+            Available for new iOS work
+          </motion.div>
 
-            <h1 className="u-display mt-7 text-[3.25rem] leading-[0.92] sm:text-7xl lg:text-[5.5rem]">
-              <AnimatedWords text="Mohammad" delay={0.2} />
-              <br />
-              <AnimatedWords text="Yasin" delay={0.3} />
-              <br />
+          <h1 className="u-display mt-9 text-[clamp(3rem,10.5vw,9.5rem)] leading-[0.88] tracking-[-0.045em]">
+            <AnimatedWords text="Mohammad Yasin" delay={0.2} />
+            <span className="mt-2 block text-[0.5em] leading-[1.05]">
               <span className="u-serif text-muted">
                 <AnimatedWords text="Sr.iOS Developer" delay={0.42} />
               </span>
-            </h1>
+            </span>
+          </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.7 }}
-              className="mt-8 max-w-lg text-base leading-relaxed text-muted md:text-lg"
-            >
-              {profile.tagline}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.82 }}
-              className="mt-10 flex flex-wrap items-center gap-3"
-            >
-              <ActionLink href="#projects">View selected work</ActionLink>
-              <ActionLink
-                href={profile.cv}
-                variant="outline"
-                icon={<DownloadIcon />}
-                external
-                download
-              >
-                Download CV
-              </ActionLink>
-            </motion.div>
-
-            <motion.dl
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.95 }}
-              className="mt-12 flex flex-wrap gap-x-10 gap-y-5 border-t border-line pt-8"
-            >
-              {[
-                { k: "Based in", v: profile.location },
-                { k: "Focus", v: "Swift · SwiftUI · Objective-C" },
-                { k: "Since", v: `${profile.since}` },
-              ].map((item) => (
-                <div key={item.k}>
-                  <dt className="u-eyebrow">{item.k}</dt>
-                  <dd className="mt-1.5 text-sm font-medium text-ink">{item.v}</dd>
-                </div>
-              ))}
-            </motion.dl>
-          </motion.div>
-
-          {/* --------------------------------------------------- portrait */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, ease: EASE, delay: 0.35 }}
-            style={reduce ? undefined : { y: portraitY }}
-            className="relative mx-auto w-full max-w-sm lg:max-w-none"
+          <motion.p
+            initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 1, ease: EASE, delay: 0.75 }}
+            className="mt-10 max-w-xl text-balance text-base leading-relaxed text-muted md:text-lg"
           >
-            <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-line bg-bg-inset shadow-[var(--shadow)]">
-              <Image
-                src={profile.avatar}
-                alt={`Portrait of ${profile.name}, ${profile.role}`}
-                fill
-                priority
-                sizes="(max-width: 1024px) 90vw, 40vw"
-                className="object-cover"
-              />
+            {profile.tagline}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 0.88 }}
+            className="mt-11 flex flex-col items-center gap-6"
+          >
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Magnetic>
+                <ActionLink href="#projects">View Projects</ActionLink>
+              </Magnetic>
+              <Magnetic>
+                <ActionLink href="#contact" variant="outline">
+                  Contact Me
+                </ActionLink>
+              </Magnetic>
             </div>
 
-            {/* floating credential card */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.9 }}
-              className="absolute -bottom-4 left-2 rounded-2xl border border-line bg-bg-elev px-4 py-3 shadow-[var(--shadow)] sm:-bottom-5 sm:-left-8 sm:px-5 sm:py-4"
+            {/* Kept as a quiet tertiary action so it doesn't compete with the
+                two primary CTAs. */}
+            <a
+              href={profile.cv}
+              download
+              className="u-link inline-flex cursor-pointer items-center gap-2 text-xs text-muted hover:text-ink"
             >
-              <p className="u-display text-2xl sm:text-3xl">8+</p>
-              <p className="mt-1 text-[11px] text-muted sm:text-xs">Years shipping iOS</p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 1 }}
-              className="absolute right-2 top-5 rounded-2xl border border-line bg-bg-elev px-4 py-3 shadow-[var(--shadow)] sm:-right-6 sm:top-8 sm:px-5 sm:py-4"
-            >
-              <p className="u-display text-2xl sm:text-3xl">15+</p>
-              <p className="mt-1 text-[11px] text-muted sm:text-xs">Apps on the App Store</p>
-            </motion.div>
+              <DownloadIcon />
+              Download CV
+            </a>
           </motion.div>
-        </div>
+
+          <motion.dl
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, ease: EASE, delay: 1 }}
+            className="mt-16 flex flex-wrap items-start justify-center gap-x-14 gap-y-6"
+          >
+            {[
+              { k: "Based in", v: profile.location },
+              { k: "Focus", v: "Swift · SwiftUI · Objective-C" },
+              { k: "Since", v: `${profile.since}` },
+            ].map((item) => (
+              <div key={item.k}>
+                <dt className="u-eyebrow">{item.k}</dt>
+                <dd className="mt-1.5 text-sm font-medium text-ink">{item.v}</dd>
+              </div>
+            ))}
+          </motion.dl>
+        </motion.div>
+
+        {/* scroll cue */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.4 }}
+          style={reduce ? undefined : { opacity: copyFade }}
+          className="pointer-events-none absolute inset-x-0 bottom-10 flex justify-center"
+        >
+          <motion.span
+            animate={reduce ? undefined : { y: [0, 7, 0] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+            className="u-eyebrow flex flex-col items-center gap-2.5"
+          >
+            Scroll
+            <span className="block h-9 w-px bg-gradient-to-b from-muted to-transparent" />
+          </motion.span>
+        </motion.div>
       </div>
 
       {/* ------------------------------------------------------- marquee */}
       <motion.div
-        style={reduce ? undefined : { opacity: fade }}
-        className="u-marquee relative z-10 border-y border-line bg-bg-elev py-5"
+        style={reduce ? undefined : { opacity: marqueeFade }}
+        className="u-marquee relative z-10 border-y border-line bg-bg-elev/70 py-5 backdrop-blur-md"
       >
         <div className="u-marquee-track">
           {[0, 1].map((copy) => (

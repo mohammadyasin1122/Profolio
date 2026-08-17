@@ -45,9 +45,32 @@
 }
 
 html {
+  /* Fallback for no-JS and reduced-motion; Lenis overrides it below. */
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
   -webkit-text-size-adjust: 100%;
+}
+
+/* ---------------------------------------------------------------- lenis */
+/* Native smooth scrolling fights Lenis — it must be off while Lenis drives. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* Keyed to `.lenis` alone, not `.lenis-smooth`: the smooth class is only
+   present in some configurations, and native smooth scrolling fighting Lenis
+   makes anchor navigation stutter. */
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {

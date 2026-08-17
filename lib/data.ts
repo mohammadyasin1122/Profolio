@@ -12,11 +12,14 @@ export const profile = {
     "I build iOS apps that millions of people actually use — from retail giants and national payment rails to classrooms across the region.",
   summary:
     "Senior iOS engineer with 8+ years shipping native apps in Swift, Objective-C and SwiftUI. I care about clean architecture, reactive data flow and release pipelines that never block the team — MVVM, VIPER and Combine on the inside, App Store builds on the outside.",
+  /**
+   * Only real, verified profiles belong here — a social icon that lands on a
+   * generic homepage looks broken to a recruiter. Add LinkedIn by filling in
+   * the href below; entries without one are not rendered.
+   */
   socials: [
-    { label: "Email", href: "mailto:mohammad.yasinm21@gmail.com" },
-    { label: "Phone", href: "tel:+962798544324" },
-    { label: "GitHub", href: "https://github.com" },
-    { label: "LinkedIn", href: "https://linkedin.com" },
+    { label: "GitHub", href: "https://github.com/mohammadyasin1122" },
+    { label: "LinkedIn", href: "" },
   ],
 };
 
@@ -130,6 +133,12 @@ export type Project = {
   category: string;
   blurb: string;
   tags: string[];
+  /**
+   * Optional real screenshot, e.g. "/projects/carrefour.png". Drop the file in
+   * public/projects/ and set it here; the card falls back to a generated cover
+   * when it is absent.
+   */
+  image?: string;
 };
 
 export const projectGroups: { category: string; caption: string; projects: Project[] }[] = [

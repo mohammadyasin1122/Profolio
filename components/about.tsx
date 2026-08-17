@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { education, languages, profile, stats } from "@/lib/data";
@@ -42,6 +43,20 @@ export function About() {
     <Section id="about">
       <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div>
+          <Reveal>
+            <div className="mb-12 max-w-[19rem] overflow-hidden rounded-3xl border border-line">
+              <Image
+                src={profile.avatar}
+                alt={`Portrait of ${profile.name}, ${profile.role}`}
+                width={640}
+                height={640}
+                sizes="(max-width: 1024px) 60vw, 19rem"
+                priority
+                className="h-auto w-full object-cover"
+              />
+            </div>
+          </Reveal>
+
           <SectionHeader eyebrow="About" title="Eight years" accent="of shipping" />
           <Reveal delay={0.2}>
             <div className="mt-10 space-y-5 text-base leading-relaxed text-muted md:text-lg">

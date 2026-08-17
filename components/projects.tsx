@@ -5,6 +5,8 @@ import { useMemo, useState } from "react";
 import { projectGroups, type Project } from "@/lib/data";
 import { Section, SectionHeader } from "./ui/section";
 import { EASE, Reveal } from "./ui/motion-primitives";
+import { ScrollScale } from "./ui/scroll-scale";
+import { ProjectCover } from "./ui/project-cover";
 
 type Tagged = Project & { group: string };
 
@@ -94,7 +96,9 @@ export function Projects() {
               exit={{ opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.45, ease: EASE, delay: reduce ? 0 : i * 0.035 }}
             >
-              <ProjectCard project={project} />
+              <ScrollScale>
+                <ProjectCard project={project} />
+              </ScrollScale>
             </motion.li>
           ))}
         </AnimatePresence>
@@ -110,8 +114,10 @@ function ProjectCard({ project }: { project: Tagged }) {
     <motion.article
       whileHover={reduce ? undefined : { y: -6 }}
       transition={{ duration: 0.35, ease: EASE }}
-      className="group flex h-full flex-col rounded-3xl border border-line bg-bg-elev p-7 transition-colors duration-300 hover:border-ink/25"
+      className="group flex h-full flex-col rounded-3xl border border-line bg-bg-elev/70 p-5 backdrop-blur-md transition-colors duration-300 hover:border-accent/40"
     >
+      <ProjectCover name={project.name} image={project.image} className="mb-6" />
+
       <div className="flex items-start justify-between gap-4">
         <span className="rounded-full border border-line bg-bg px-3 py-1 text-[11px] text-muted">
           {project.category}
@@ -135,7 +141,7 @@ function ProjectCard({ project }: { project: Tagged }) {
         </span>
       </div>
 
-      <h3 className="u-display mt-8 text-2xl">{project.name}</h3>
+      <h3 className="u-display mt-5 text-2xl">{project.name}</h3>
 
       <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{project.blurb}</p>
 

@@ -9,10 +9,15 @@ import { Faq } from "@/components/faq";
 import { Contact } from "@/components/contact";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { TubesCursor } from "@/components/ui/tubes-cursor";
+import { Scene3D } from "@/components/ui/scene-3d";
+import { SmoothScroll } from "@/components/providers/smooth-scroll";
+import { PageReveal } from "@/components/ui/page-reveal";
 
 export default function HomePage() {
   return (
     <>
+      <SmoothScroll />
+      <PageReveal />
       {/*
         One canvas behind the entire page. Sections and cards are translucent,
         so the tube trail follows the pointer through every section rather than
@@ -30,6 +35,12 @@ export default function HomePage() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-10 bg-[#08080a]/45"
       />
+      {/*
+        The cinematic layer. Painted after the dim overlay so the glass object
+        stays crisp while the tubes behind it stay muted. One persistent scene
+        for the page — it reframes itself per section as you scroll.
+      */}
+      <Scene3D className="pointer-events-none fixed inset-0 -z-10" />
       <ScrollProgress />
       <Navbar />
       <main id="main">

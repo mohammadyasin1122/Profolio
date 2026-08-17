@@ -10,7 +10,9 @@ import {
 } from "framer-motion";
 import { useRef, useState } from "react";
 import { navLinks, profile } from "@/lib/data";
-import { ActionLink, DownloadIcon } from "./ui/button";
+import { DownloadIcon } from "./ui/button";
+import { ContactForm } from "./contact-form";
+import { Magnetic } from "./ui/magnetic";
 import { EASE, Reveal } from "./ui/motion-primitives";
 
 export function Contact() {
@@ -63,30 +65,33 @@ export function Contact() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.24}>
-            <div className="mt-11 flex flex-wrap items-center justify-center gap-3">
-              <ActionLink href={`mailto:${profile.email}`}>
-                {profile.email}
-              </ActionLink>
-              <ActionLink
-                href={profile.cv}
-                variant="outline"
-                icon={<DownloadIcon />}
-                external
-                download
-              >
-                Download CV
-              </ActionLink>
-            </div>
-          </Reveal>
+          <div className="mx-auto mt-14 max-w-2xl">
+            <ContactForm />
+          </div>
 
           <Reveal delay={0.3}>
-            <a
-              href={`tel:${profile.phoneHref}`}
-              className="u-link mt-8 inline-block cursor-pointer text-sm text-muted hover:text-ink"
-            >
-              {profile.phone}
-            </a>
+            <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm">
+              <a
+                href={`mailto:${profile.email}`}
+                className="u-link cursor-pointer text-muted hover:text-ink"
+              >
+                {profile.email}
+              </a>
+              <a
+                href={`tel:${profile.phoneHref}`}
+                className="u-link cursor-pointer text-muted hover:text-ink"
+              >
+                {profile.phone}
+              </a>
+              <a
+                href={profile.cv}
+                download
+                className="u-link inline-flex cursor-pointer items-center gap-2 text-muted hover:text-ink"
+              >
+                <DownloadIcon />
+                Download CV
+              </a>
+            </div>
           </Reveal>
         </div>
 
@@ -119,6 +124,38 @@ export function Contact() {
                 ))}
               </ul>
             </nav>
+
+            {/* Entries without a real URL are skipped rather than linking nowhere. */}
+            <ul className="flex items-center gap-2.5">
+              {profile.socials
+                .filter((s) => s.href)
+                .map((social) => (
+                  <li key={social.label}>
+                    <Magnetic strength={8} radius={40}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.label}
+                        className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
+                      >
+                        <SocialIcon name={social.label} />
+                      </a>
+                    </Magnetic>
+                  </li>
+                ))}
+              <li>
+                <Magnetic strength={8} radius={40}>
+                  <a
+                    href={`mailto:${profile.email}`}
+                    aria-label="Email"
+                    className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
+                  >
+                    <SocialIcon name="Email" />
+                  </a>
+                </Magnetic>
+              </li>
+            </ul>
           </div>
 
           <div className="mt-10 border-t border-line pt-8 text-xs text-muted">
@@ -171,5 +208,42 @@ function BackToTop() {
         </motion.a>
       ) : null}
     </AnimatePresence>
+  );
+}
+
+/** Minimal line icons — no icon dependency, no emoji. */
+function SocialIcon({ name }: { name: string }) {
+  const common = {
+    width: 17,
+    height: 17,
+    viewBox: "0 0 24 24",
+    "aria-hidden": true as const,
+  };
+  if (name === "GitHub") {
+    return (
+      <svg {...common} fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49l-.01-1.72c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z" />
+      </svg>
+    );
+  }
+  if (name === "LinkedIn") {
+    return (
+      <svg {...common} fill="currentColor">
+        <path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9h4v12H3zM9 9h3.8v1.65h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.66c0-1.35-.03-3.09-1.96-3.09-1.96 0-2.26 1.47-2.26 2.99V21H9z" />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      {...common}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
   );
 }
