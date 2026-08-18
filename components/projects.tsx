@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { projectGroups, type Project } from "@/lib/data";
 import { Section, SectionHeader } from "./ui/section";
 import { EASE, Reveal } from "./ui/motion-primitives";
+import { ScrollReveal } from "./ui/scroll-reveal";
 
 type Tagged = Project & { group: string };
 
@@ -94,7 +95,9 @@ export function Projects() {
               exit={{ opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.45, ease: EASE, delay: reduce ? 0 : i * 0.035 }}
             >
-              <ProjectCard project={project} />
+              <ScrollReveal>
+                <ProjectCard project={project} />
+              </ScrollReveal>
             </motion.li>
           ))}
         </AnimatePresence>

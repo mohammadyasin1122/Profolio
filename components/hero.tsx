@@ -128,7 +128,9 @@ export function Hero() {
               className="absolute -bottom-4 left-2 rounded-2xl border border-line bg-bg-elev px-4 py-3 shadow-[var(--shadow)] sm:-bottom-5 sm:-left-8 sm:px-5 sm:py-4"
             >
               <p className="u-display text-2xl sm:text-3xl">8+</p>
-              <p className="mt-1 text-[11px] text-muted sm:text-xs">Years shipping iOS</p>
+              <p className="mt-1 text-[11px] text-muted sm:text-xs">
+                Years of iOS Engineering
+              </p>
             </motion.div>
 
             <motion.div

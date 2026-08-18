@@ -7,6 +7,7 @@ import {
   type Variants,
 } from "framer-motion";
 import type { ReactNode } from "react";
+import { ScrollReveal } from "./scroll-reveal";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -91,19 +92,14 @@ export function StaggerItem({
   className?: string;
   as?: "div" | "li" | "article";
 }) {
-  const reduce = useReducedMotion();
-  const Tag = motion[as] as React.ComponentType<HTMLMotionProps<"div">>;
+  // Scroll-scrubbed rather than variant-driven: each item tracks its own
+  // position in the viewport, so the reveal keeps moving with the scroll on
+  // touch devices instead of firing once and stopping. Items in the same row
+  // share a position and so animate together; rows stagger naturally.
   return (
-    <Tag
-      className={className}
-      variants={
-        reduce
-          ? { hidden: { opacity: 0 }, show: { opacity: 1 } }
-          : staggerChild
-      }
-    >
+    <ScrollReveal className={className} as={as}>
       {children}
-    </Tag>
+    </ScrollReveal>
   );
 }
 
